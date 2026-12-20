@@ -476,9 +476,9 @@ export async function initTank3D() {
   };
 
   const METHOD_NOTES = {
-    grid: 'Computed live from the real 260×187 Shamirpet Lake elevation grid. Grid-based integration sums every wet cell depth directly across the lightly smoothed bed.',
-    frustum: 'Conic Frustum (Modified Prismoidal) computes volume from consecutive 0.5 m contour areas above the 481.0 m dead-storage baseline.',
-    trapezoidal: 'Trapezoidal Rule averages adjacent 0.5 m contour areas. On Shamirpet’s broad basin, all three methods closely agree (see Fig. 7).',
+    grid: 'Illustrative demo calculation summing wet cell depths across the simplified 3D surface grid (exaggerated vertical relief).',
+    frustum: 'Illustrative Conic Frustum (Modified Prismoidal) estimate from 0.5 m contour areas above the 481.0 m demo baseline.',
+    trapezoidal: 'Illustrative Trapezoidal Rule estimate averaging adjacent 0.5 m contour areas. On Shamirpet’s broad basin, all three methods closely agree (see Fig. 7).',
   };
 
   function updateUIAndMetrics() {

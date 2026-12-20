@@ -1,0 +1,4 @@
+User-agent: *
+Allow: /
+
+Sitemap: https://bharathk113.github.io/tank-capacity-isrs/sitemap.xml
