@@ -1,0 +1,606 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="theme-color" content="#F4F5F2">
+  <link rel="canonical" href="https://bharathk113.github.io/tank-capacity-isrs/">
+  <meta property="og:title" content="Capacity Estimation of Irrigation Tanks Using Geospatial Data — ISRS 2026">
+  <meta property="og:description" content="Pleiades-1A stereo DSM, UAV photogrammetry, USV echo-sounder validation, and interactive 3D Shamirpet Lake bathymetry (J. Indian Soc. Remote Sens., Dec 2026).">
+  <meta property="og:url" content="https://bharathk113.github.io/tank-capacity-isrs/">
+  <meta property="og:type" content="article">
+  <meta property="og:image" content="https://bharathk113.github.io/tank-capacity-isrs/assets/fig3_dsm.webp">
+  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' fill='%230F4C5C'/%3E%3Cpath d='M5 20c4-4 7-4 11 0s7 4 11 0' stroke='%23F4F5F2' stroke-width='2.3' fill='none' stroke-linecap='round'/%3E%3Cpath d='M5 13c4-3 7-3 11 0s7 3 11 0' stroke='%23E2D7BA' stroke-width='2' fill='none' stroke-linecap='round'/%3E%3C/svg%3E">
+  <title>Capacity Estimation of Irrigation Tanks Using Geospatial Data — ISRS 2026</title>
+  <meta name="description" content="Scientific project monograph for 'Capacity Estimation of Irrigation Tanks Using Geospatial Data' (Journal of the Indian Society of Remote Sensing, Dec 2026). Pleiades-1A stereo DSM, UAV photogrammetry, USV echo-sounder validation, and interactive 3D Shamirpet Lake bathymetry.">
+
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="preconnect" href="https://cdn.jsdelivr.net" crossorigin>
+  <link rel="preconnect" href="https://esm.sh" crossorigin>
+
+  <!-- Hydrographic Atlas Typography: Source Serif 4 + Public Sans + IBM Plex Mono -->
+  <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500;600&family=Public+Sans:wght@400;500;600;700&family=Source+Serif+4:ital,opsz,wght@0,8..60,400;0,8..60,600;0,8..60,700;1,8..60,400&display=swap" rel="stylesheet">
+
+  <!-- KaTeX CDN -->
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.21/dist/katex.min.css" crossorigin="anonymous">
+  <script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.21/dist/katex.min.js" crossorigin="anonymous"></script>
+
+  <link rel="stylesheet" href="./css/style.css">
+
+  <script type="importmap">
+  {
+    "imports": {
+      "three": "https://esm.sh/three@0.174.0",
+      "three/addons/": "https://esm.sh/three@0.174.0/examples/jsm/"
+    }
+  }
+  </script>
+</head>
+<body>
+  <a class="skip-link" href="#main">Skip to main content</a>
+
+  <nav class="top-nav" aria-label="Section navigation">
+    <div class="top-nav__inner">
+      <a class="top-nav__brand" href="#top"><strong class="brand-full">Tank Capacity Study</strong><strong class="brand-short">ISRS 2026</strong><span>NRSC–ISRO</span></a>
+      <div class="top-nav__links">
+        <a href="#overview">Overview</a>
+        <a href="#interactive-dsm">Shamirpet 3D</a>
+        <a href="#study-areas">Tanks</a>
+        <a href="#methodology">Equations</a>
+        <a href="#uncertainty">RSS Tool</a>
+        <a href="#cite">Cite</a>
+      </div>
+    </div>
+  </nav>
+
+  <main id="main">
+    <!-- ================================================================
+         Publication Masthead
+         ================================================================ -->
+    <header id="top" class="masthead">
+      <div class="container">
+        <div class="masthead__meta-bar">
+          <span class="masthead__journal">Journal of the Indian Society of Remote Sensing — Research Article, December 2026</span>
+          <a class="masthead__doi" href="https://doi.org/10.1007/s12524-026-02613-9" target="_blank" rel="noopener">doi:10.1007/s12524-026-02613-9</a>
+        </div>
+
+        <div class="masthead__grid">
+          <div>
+            <h1>Capacity Estimation of Irrigation Tanks Using Geospatial Data</h1>
+            <p class="masthead__authors">Bharath Kumar Reddy Kadapala, Abdul Hakeem K., Simhadri Rao B.</p>
+            <p class="masthead__affil">National Remote Sensing Centre (NRSC–ISRO), Hyderabad 500037, India</p>
+
+            <div class="masthead__actions">
+              <a class="btn btn--primary" href="https://rdcu.be/ZJD9X8ezGVJa" target="_blank" rel="noopener">Read Full Paper</a>
+              <a class="btn" href="#interactive-dsm">Inspect 3D Lake Bed</a>
+              <a class="btn" href="#cite">BibTeX</a>
+            </div>
+          </div>
+
+          <dl class="ledger" aria-label="Key validation metrics from the paper">
+            <div class="ledger__row ledger__row--accent">
+              <dt>Echo-sounder R²<span class="ledger__sub">Poodur Tank, N = 4,286 (p &lt; 0.001)</span></dt>
+              <dd>0.943</dd>
+            </div>
+            <div class="ledger__row">
+              <dt>Vertical RMSE<span class="ledger__sub">ME = −0.022 m, MAE = 0.335 m</span></dt>
+              <dd>0.455 m</dd>
+            </div>
+            <div class="ledger__row">
+              <dt>Max Volume Diff.<span class="ledger__sub">Satellite vs. UAV EAC (Laxmapur, 477 m)</span></dt>
+              <dd>1.16%</dd>
+            </div>
+            <div class="ledger__row ledger__row--warn">
+              <dt>Operational Floor<span class="ledger__sub">Keeps conservative RSS error &lt; 25%</span></dt>
+              <dd>≥ 1 ha / ≥ 2 m</dd>
+            </div>
+          </dl>
+        </div>
+      </div>
+    </header>
+
+    <!-- ================================================================
+         Plate I: Abstract & Regional Pleiades-1A DSM
+         ================================================================ -->
+    <section id="overview" class="section">
+      <div class="container">
+        <div class="plate-head">
+          <span class="plate-head__id">Plate I</span>
+          <div>
+            <h2>Dry-season stereo photogrammetry for tank capacity mapping</h2>
+          </div>
+        </div>
+
+        <div class="overview-grid">
+          <div>
+            <div class="prose">
+              <p>
+                Irrigation tanks are critical for agricultural water supply across India, yet most lack reliable storage capacity records because updated elevation–area–capacity (EAC) curves are absent. Conducting hydrographic boat surveys across thousands of seasonal minor irrigation tanks is operationally impractical.
+              </p>
+              <p>
+                This study assesses very-high-resolution (VHR) satellite stereo imagery (<strong>Pleiades-1A, 0.5&nbsp;m panchromatic</strong>) and unmanned aerial vehicle (<strong>UAV, 2.66&nbsp;cm/pixel GSD</strong>) photogrammetry for generating dry-bed digital surface models (DSMs) across three tanks in Medchal–Malkajgiri district, Telangana, spanning <strong>0.62 to 408.22&nbsp;ha</strong> and depths of <strong>3–12&nbsp;m</strong>.
+              </p>
+              <p>
+                Independent validation of the satellite DSM against 4,286 in-situ dual-frequency echo-sounder measurements confirms high vertical accuracy (<strong>R²&nbsp;=&nbsp;0.943</strong>, <strong>RMSE&nbsp;=&nbsp;0.455&nbsp;m</strong>, <strong>Mean Error&nbsp;=&nbsp;−0.022&nbsp;m</strong>). Cross-validation of satellite and UAV EAC curves at Laxmapur Tank produces a maximum volumetric difference of <strong>1.16%</strong>.
+              </p>
+            </div>
+
+            <dl class="spec-ledger">
+              <div>
+                <dt>Satellite Pass</dt>
+                <dd>Pleiades-1A, 25 May 2020</dd>
+              </div>
+              <div>
+                <dt>Tie-Point Block</dt>
+                <dd>213 unique (100% pt. match)</dd>
+              </div>
+              <div>
+                <dt>UAV Survey</dt>
+                <dd>Milind-1, 05 Jun 2019</dd>
+              </div>
+              <div>
+                <dt>Bathymetric Validation</dt>
+                <dd>USV Echo-Sounder, 23 Aug 2023</dd>
+              </div>
+              <div>
+                <dt>Regression Slope (95% CI)</dt>
+                <dd>0.982 [0.975, 0.989]</dd>
+              </div>
+              <div>
+                <dt>Publication Timeline</dt>
+                <dd>Received Nov 2025, Online Dec 2026</dd>
+              </div>
+            </dl>
+          </div>
+
+          <figure class="plate-figure">
+            <button type="button" class="figure-btn" data-lightbox-src="./assets/fig3_dsm.webp" data-lightbox-caption="Fig. 3 — Regional Digital Surface Model (DSM) generated from Pleiades-1A stereo imagery (0.5 m resolution) covering Shamirpet Lake, Majidpur Tank, and Laxmapur Tank across Medchal–Malkajgiri district, Telangana (438.29–566.08 m MSL).">
+              <img src="./assets/fig3_dsm.webp" alt="Regional Pleiades-1A stereo digital surface model showing elevation from 438.29 m to 566.08 m MSL and the boundaries of Majidpur Tank, Shamirpet Lake, and Laxmapur Tank." width="1600" height="983" fetchpriority="high">
+            </button>
+            <figcaption>
+              <span><strong>Fig. 3</strong> — Regional Pleiades-1A stereo DSM (438.29–566.08&nbsp;m&nbsp;MSL).</span>
+              <span class="zoom-hint">Enlarge</span>
+            </figcaption>
+          </figure>
+        </div>
+      </div>
+    </section>
+
+    <!-- ================================================================
+         Plate II: Real Shamirpet Lake 3D Terrain & Live EAC Slicer
+         ================================================================ -->
+    <section id="interactive-dsm" class="section">
+      <div class="container">
+        <div class="plate-head">
+          <span class="plate-head__id">Plate II</span>
+          <div>
+            <h2>Shamirpet Lake 3D Terrain &amp; Live EAC Slicer</h2>
+            <p class="plate-head__lead">
+              Built directly from the reconstructed Shamirpet Lake DSM grid (260×187 cells, 17.0&nbsp;m spacing, 4,407&nbsp;×&nbsp;3,170&nbsp;m extent) derived from Figures&nbsp;5 and&nbsp;6 of the paper. Light interior bed smoothing (mean Δ&nbsp;=&nbsp;0.10&nbsp;m) softens pixel-level noise while preserving the exact shoreline polygon and surrounding relief.
+            </p>
+          </div>
+        </div>
+
+        <div class="atlas-sandbox">
+          <div class="viewport-pane">
+            <div class="viewport-header">
+              <div class="hud-tag" id="hud-tag">
+                <strong>Shamirpet Lake</strong> <span class="mono">484.50 m MSL</span> — Grid-Based Integration
+              </div>
+              <div class="hud-actions">
+                <button type="button" class="tool-btn" id="btn-toggle-zoom" aria-pressed="false">Enable Zoom</button>
+                <button type="button" class="tool-btn" id="btn-reset-view">Reset View</button>
+              </div>
+            </div>
+
+            <div class="viewport-canvas-wrap" id="tank-canvas-wrap">
+              <div class="loading-banner" id="dem-loading">Loading Shamirpet Lake elevation grid…</div>
+              <div class="map-north" aria-hidden="true">
+                <svg width="18" height="26" viewBox="0 0 18 26" fill="none">
+                  <path d="M9 1L14.5 22L9 17.5L3.5 22L9 1Z" fill="#152028"/>
+                  <path d="M9 1L9 17.5L14.5 22L9 1Z" fill="#FFFFFF" stroke="#152028" stroke-width="0.9"/>
+                </svg>
+                <span>N</span>
+              </div>
+              <span class="map-coord-edge map-coord-edge--sw">17.60°N, 78.54°E</span>
+              <span class="map-coord-edge map-coord-edge--se">4,407 m E–W × 3,170 m N–S</span>
+              <div id="webgl-fallback" class="webgl-fallback" hidden>
+                WebGL is unavailable in this browser. The live Elevation–Area–Capacity chart and controls beside this panel remain interactive.
+              </div>
+            </div>
+
+            <div class="viewport-footer">
+              <div class="colorbar">
+                <span>480.5&nbsp;m</span>
+                <span class="colorbar__ramp" aria-hidden="true"></span>
+                <span>505.4&nbsp;m</span>
+              </div>
+              <span id="viewport-status">Dry Bed — Full Optical Stereo DSM</span>
+            </div>
+          </div>
+
+          <div class="controls-pane">
+            <div class="control-group">
+              <div class="control-label-row">
+                <label class="control-label" for="water-elev-slider">Water Elevation (MSL)</label>
+                <span class="control-value" id="water-elev-value">484.50 m</span>
+              </div>
+              <input type="range" id="water-elev-slider" name="waterElevation" min="481.0" max="487.0" step="0.05" value="484.5">
+              <div class="range-scale">
+                <span>481.0 m</span>
+                <span>484.0 m</span>
+                <span>487.0 m (FTL)</span>
+              </div>
+            </div>
+
+            <div class="readout-row" aria-live="polite">
+              <div class="readout-cell">
+                <div class="readout-cell__k">Water Spread</div>
+                <div class="readout-cell__v" id="readout-area">— ha</div>
+              </div>
+              <div class="readout-cell">
+                <div class="readout-cell__k">Storage Volume</div>
+                <div class="readout-cell__v" id="readout-vol">— MCM</div>
+              </div>
+              <div class="readout-cell">
+                <div class="readout-cell__k">vs. Grid</div>
+                <div class="readout-cell__v" id="readout-delta">Baseline</div>
+              </div>
+            </div>
+
+            <div class="eac-chart-box">
+              <div class="eac-chart-head">
+                <span>EAC curve (click to slice)</span>
+                <span class="eac-legend">
+                  <span class="eac-legend__item"><span class="eac-swatch" style="background:#0F4C5C"></span>Volume</span>
+                  <span class="eac-legend__item"><span class="eac-swatch" style="background:#4F6B4E"></span>Area</span>
+                </span>
+              </div>
+              <svg id="eac-svg" class="eac-svg" viewBox="0 0 360 190" role="img" aria-label="Interactive Shamirpet Lake Elevation-Area-Capacity chart synced to the 3D water plane"></svg>
+            </div>
+
+            <div class="control-group">
+              <span class="control-label">Volume Method</span>
+              <div class="seg-group" role="group" aria-label="Volume computation method">
+                <button type="button" class="seg-btn" data-method="grid" aria-pressed="true">Grid-Based<br>Integration</button>
+                <button type="button" class="seg-btn" data-method="frustum" aria-pressed="false">Conic<br>Frustum</button>
+                <button type="button" class="seg-btn" data-method="trapezoidal" aria-pressed="false">Trapezoidal<br>Rule</button>
+              </div>
+            </div>
+
+            <div class="control-group">
+              <span class="control-label">Acquisition State</span>
+              <div class="seg-group seg-group--two" role="group" aria-label="Satellite acquisition state">
+                <button type="button" class="seg-btn" data-acq="dry" aria-pressed="true">Dry Bed<br>Optical DSM</button>
+                <button type="button" class="seg-btn" data-acq="partial" aria-pressed="false">Partially Filled<br>Optical + Echo</button>
+              </div>
+            </div>
+
+            <div class="toggle-pair">
+              <label class="toggle-row" for="toggle-contours">
+                <span>0.5&nbsp;m Contours</span>
+                <input type="checkbox" id="toggle-contours" name="contours" checked>
+              </label>
+              <label class="toggle-row" for="toggle-shoreline">
+                <span>Lake Boundary</span>
+                <input type="checkbox" id="toggle-shoreline" name="shoreline" checked>
+              </label>
+            </div>
+
+            <div class="method-note method-note--water" id="method-note">
+              Computed live from the real 260×187 Shamirpet Lake elevation grid. Grid-based integration sums every wet cell depth directly; contour-based methods evaluate 0.5&nbsp;m area tiers.
+            </div>
+          </div>
+        </div>
+
+        <p class="viewport-source-note">
+          Source note: Terrain geometry and EAC values use the reconstructed Shamirpet Lake DSM grid (260×187 cells, derived from Figs.&nbsp;5 &amp; 6 of the paper). Note the paper text reports 408.22&nbsp;ha for the largest waterbody polygon; this reconstructed contour grid measures 424.94&nbsp;ha at 487.0&nbsp;m&nbsp;MSL (~12.30&nbsp;MCM) due to rasterization of the irregular shoreline. Drag to orbit; vertical scale is 0.058&nbsp;units/m.
+        </p>
+      </div>
+    </section>
+
+    <!-- ================================================================
+         Plate III: Study Tanks & Independent Validation
+         ================================================================ -->
+    <section id="study-areas" class="section">
+      <div class="container">
+        <div class="plate-head">
+          <span class="plate-head__id">Plate III</span>
+          <div>
+            <h2>Study Tanks &amp; Independent Validation</h2>
+            <p class="plate-head__lead">
+              Compare the extracted DSMs, EAC curves, and tabular benchmarks across all three studied tanks plus the Poodur Tank USV echo-sounder validation campaign.
+            </p>
+          </div>
+        </div>
+
+        <div class="tank-tabs" role="tablist" aria-label="Study tanks and validation site">
+          <button type="button" class="tank-tab" role="tab" id="tab-shamirpet" data-tank="shamirpet" aria-selected="true" aria-controls="tank-panel">
+            Shamirpet Lake
+            <span class="tank-tab__sub">408.22 ha, large dry basin</span>
+          </button>
+          <button type="button" class="tank-tab" role="tab" id="tab-majidpur" data-tank="majidpur" aria-selected="false" aria-controls="tank-panel">
+            Majidpur Tank
+            <span class="tank-tab__sub">0.62 ha, lower-bound test</span>
+          </button>
+          <button type="button" class="tank-tab" role="tab" id="tab-laxmapur" data-tank="laxmapur" aria-selected="false" aria-controls="tank-panel">
+            Laxmapur Tank
+            <span class="tank-tab__sub">UAV vs. satellite (Table 2)</span>
+          </button>
+          <button type="button" class="tank-tab" role="tab" id="tab-poodur" data-tank="poodur" aria-selected="false" aria-controls="tank-panel">
+            Poodur Tank
+            <span class="tank-tab__sub">4,286 echo-sounder points</span>
+          </button>
+        </div>
+
+        <div id="tank-panel" class="tank-panel" role="tabpanel" aria-labelledby="tab-shamirpet"></div>
+
+        <div style="margin-top: 2.25rem;">
+          <div class="table-wrap">
+            <table class="data-table">
+              <caption>Table 1 — Summary of geospatial and field datasets used in the study</caption>
+              <thead>
+                <tr>
+                  <th scope="col">Data Type</th>
+                  <th scope="col">Description</th>
+                  <th scope="col">Source / Sensor</th>
+                  <th scope="col">Acquisition Date</th>
+                  <th scope="col">Application in Study</th>
+                </tr>
+              </thead>
+              <tbody id="table1-body"></tbody>
+            </table>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ================================================================
+         Plate IV: Volumetric Integration & Error Propagation Equations
+         ================================================================ -->
+    <section id="methodology" class="section">
+      <div class="container">
+        <div class="plate-head">
+          <span class="plate-head__id">Plate IV</span>
+          <div>
+            <h2>Volumetric Integration &amp; Error Propagation</h2>
+            <p class="plate-head__lead">
+              Following RPC-based affine block adjustment and IDW gap interpolation across masked areas, reservoir storage is evaluated with three formulations and bounded by root-sum-square (RSS) error propagation.
+            </p>
+          </div>
+        </div>
+
+        <div class="eq-list">
+          <article class="eq-row">
+            <div>
+              <h3 class="eq-row__title">Modified Prismoidal (Conic Frustum)</h3>
+              <p class="eq-row__desc">Linear radius transition between adjacent contour planes spaced by elevation interval Δh.</p>
+            </div>
+            <div class="eq-render" id="eq-frustum" aria-label="Conic frustum volume formula">
+              <span class="mono">ΔV = (Δh / 3)(A₁ + A₂ + √(A₁ A₂))</span>
+            </div>
+            <span class="eq-row__num">(Eq. 1)</span>
+          </article>
+
+          <article class="eq-row">
+            <div>
+              <h3 class="eq-row__title">Trapezoidal Rule</h3>
+              <p class="eq-row__desc">Averages consecutive contour areas over Δh; overestimated Laxmapur capacity by 0.07% relative to conic frustum at 477&nbsp;m&nbsp;MSL.</p>
+            </div>
+            <div class="eq-render" id="eq-trapezoidal" aria-label="Trapezoidal volume formula">
+              <span class="mono">ΔV = (Δh / 2)(A₁ + A₂)</span>
+            </div>
+            <span class="eq-row__num">(Eq. 2)</span>
+          </article>
+
+          <article class="eq-row">
+            <div>
+              <h3 class="eq-row__title">Grid-Based Surface Integration</h3>
+              <p class="eq-row__desc">Sums local depth h over every inundated cell of area δA; captured concave bed excavation pits at Laxmapur (+1.97% vs. trapezoidal, +2.03% vs. frustum).</p>
+            </div>
+            <div class="eq-render" id="eq-grid" aria-label="Grid-based surface integration formula">
+              <span class="mono">ΔV = ∬_R h δA, δA = δx × δy</span>
+            </div>
+            <span class="eq-row__num">(Eq. 3)</span>
+          </article>
+
+          <article class="eq-row">
+            <div>
+              <h3 class="eq-row__title">RSS Volumetric Uncertainty</h3>
+              <p class="eq-row__desc">Combines independent vertical DSM error (σ<sub>z</sub> = 0.455&nbsp;m) scaled by maximum depth H<sub>max</sub> with horizontal shoreline area error (σ<sub>A</sub>/A).</p>
+            </div>
+            <div class="eq-render" id="eq-rss" aria-label="Root Sum Square volumetric uncertainty formula">
+              <span class="mono">σ_V / V = √((σ_z / H_max)² + (σ_A / A)²)</span>
+            </div>
+            <span class="eq-row__num">(Eq. 4)</span>
+          </article>
+
+          <article class="eq-row">
+            <div>
+              <h3 class="eq-row__title">Boundary-Induced Area Error</h3>
+              <p class="eq-row__desc">Links perimeter P and bank slope θ to planimetric contour shift from vertical error σ<sub>z</sub>, explaining elevated relative error in sub-hectare tanks.</p>
+            </div>
+            <div class="eq-render" id="eq-area-err" aria-label="Boundary-induced area uncertainty formula">
+              <span class="mono">σ_A ≈ P (σ_z / tan θ)</span>
+            </div>
+            <span class="eq-row__num">(Eq. 5)</span>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- ================================================================
+         Plate V: Interactive RSS Uncertainty Calculator
+         ================================================================ -->
+    <section id="uncertainty" class="section">
+      <div class="container">
+        <div class="plate-head">
+          <span class="plate-head__id">Plate V</span>
+          <div>
+            <h2>Operational Threshold &amp; RSS Uncertainty Calculator</h2>
+            <p class="plate-head__lead">
+              Evaluate conservative theoretical volumetric uncertainty from Equations&nbsp;4 and&nbsp;5. Default RMSE matches the validated Pleiades-1A error (0.455&nbsp;m).
+            </p>
+          </div>
+        </div>
+
+        <div class="calc-grid">
+          <div class="calc-inputs">
+            <div class="control-group">
+              <span class="control-label">Benchmark Presets</span>
+              <div class="preset-row" id="rss-presets" role="group" aria-label="Tank presets"></div>
+            </div>
+
+            <div class="control-group">
+              <div class="control-label-row">
+                <label class="control-label" for="calc-area">Tank Surface Area (A)</label>
+                <span class="control-value" id="calc-area-val">1.00 ha</span>
+              </div>
+              <input type="range" id="calc-area" name="tankArea" min="0.25" max="450" step="0.01" value="1.0">
+              <div class="range-scale">
+                <span>0.25 ha</span>
+                <span>1 ha floor</span>
+                <span>450 ha</span>
+              </div>
+            </div>
+
+            <div class="control-group">
+              <div class="control-label-row">
+                <label class="control-label" for="calc-depth">Maximum Depth (H<sub>max</sub>)</label>
+                <span class="control-value" id="calc-depth-val">2.00 m</span>
+              </div>
+              <input type="range" id="calc-depth" name="maxDepth" min="0.8" max="15.0" step="0.1" value="2.0">
+              <div class="range-scale">
+                <span>0.8 m</span>
+                <span>2.0 m floor</span>
+                <span>15.0 m</span>
+              </div>
+            </div>
+
+            <div class="control-group">
+              <div class="control-label-row">
+                <label class="control-label" for="calc-rmse">DSM Vertical RMSE (σ<sub>z</sub>)</label>
+                <span class="control-value" id="calc-rmse-val">0.455 m</span>
+              </div>
+              <input type="range" id="calc-rmse" name="dsmRmse" min="0.05" max="1.50" step="0.005" value="0.455">
+              <div class="range-scale">
+                <span>0.05 m</span>
+                <span>0.455 m (Pleiades-1A)</span>
+                <span>1.50 m</span>
+              </div>
+            </div>
+
+            <div class="control-group">
+              <div class="control-label-row">
+                <label class="control-label" for="calc-slope">Mean Bank / Bed Slope (θ)</label>
+                <span class="control-value" id="calc-slope-val">10.0°</span>
+              </div>
+              <input type="range" id="calc-slope" name="shoreSlope" min="1.5" max="25.0" step="0.5" value="10.0">
+              <div class="range-scale">
+                <span>1.5° (flat bed)</span>
+                <span>10° (default)</span>
+                <span>25° (steep bund)</span>
+              </div>
+            </div>
+          </div>
+
+          <div class="calc-output" aria-live="polite">
+            <div class="rss-hero">
+              <div>
+                <div class="control-label">Theoretical RSS Error (σ<sub>V</sub>/V)</div>
+                <div class="rss-hero__num rss-hero__num--ok" id="rss-total">24.98%</div>
+              </div>
+              <span class="threshold-badge threshold-badge--pass" id="rss-badge">Meets ≥ 1 ha / ≥ 2 m</span>
+            </div>
+
+            <div class="error-bars">
+              <div>
+                <div class="err-bar-meta">
+                  <span>Vertical Component (σ<sub>z</sub> / H<sub>max</sub>)</span>
+                  <span id="rss-vert-pct">22.75%</span>
+                </div>
+                <div class="err-bar-track">
+                  <div class="err-bar-fill" id="rss-vert-bar" style="width: 45%"></div>
+                </div>
+              </div>
+
+              <div>
+                <div class="err-bar-meta">
+                  <span>Area Component (P/A · σ<sub>z</sub> / tan θ)</span>
+                  <span id="rss-area-pct">10.32%</span>
+                </div>
+                <div class="err-bar-track">
+                  <div class="err-bar-fill err-bar-fill--survey" id="rss-area-bar" style="width: 21%"></div>
+                </div>
+              </div>
+            </div>
+
+            <dl class="spec-ledger" style="margin-top:0.2rem; padding-top:0.85rem;">
+              <div>
+                <dt>Perimeter (P)</dt>
+                <dd id="rss-perim">400 m</dd>
+              </div>
+              <div>
+                <dt>P/A Ratio</dt>
+                <dd id="rss-pa">0.0400 m⁻¹</dd>
+              </div>
+            </dl>
+
+            <p class="calc-footnote" id="rss-note">
+              Minimum recommended tank: 1 ha, 2 m depth, 400 m perimeter (&lt; 25% conservative RSS). Actual empirical errors are often smaller (1.16% UAV–satellite difference at Laxmapur).
+            </p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ================================================================
+         Citation
+         ================================================================ -->
+    <section id="cite" class="section">
+      <div class="container">
+        <div class="plate-head">
+          <span class="plate-head__id">Reference</span>
+          <div>
+            <h2>Cite this article</h2>
+          </div>
+        </div>
+
+        <div class="bibtex-box">
+          <div class="bibtex-bar">
+            <span class="bibtex-bar__label">BibTeX entry — DOI 10.1007/s12524-026-02613-9</span>
+            <button type="button" class="copy-btn" id="copy-bibtex-btn">Copy BibTeX</button>
+          </div>
+          <pre class="bibtex-code"><code id="bibtex-content"></code></pre>
+        </div>
+        <span class="sr-only" id="copy-live" aria-live="polite"></span>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container site-footer__inner">
+      <span>Bharath Kumar Reddy Kadapala, Abdul Hakeem K., Simhadri Rao B. — NRSC–ISRO, Hyderabad.</span>
+      <span>
+        Published in <a href="https://doi.org/10.1007/s12524-026-02613-9" target="_blank" rel="noopener">Journal of the Indian Society of Remote Sensing</a> (Dec 2026).
+      </span>
+    </div>
+  </footer>
+
+  <!-- Figure Lightbox -->
+  <div id="lightbox" class="lightbox" role="dialog" aria-modal="true" aria-labelledby="lightbox-caption" hidden>
+    <div class="lightbox__dialog">
+      <div class="lightbox__bar">
+        <div class="lightbox__caption" id="lightbox-caption"></div>
+        <button type="button" class="lightbox__close" id="lightbox-close" aria-label="Close enlarged figure">Close (Esc)</button>
+      </div>
+      <div class="lightbox__body">
+        <img id="lightbox-img" src="" alt="">
+      </div>
+    </div>
+  </div>
+
+  <script type="module" src="./js/main.js"></script>
+</body>
+</html>

@@ -1,0 +1,114 @@
+{
+  "name": "Shamirpet Lake 3D Bathymetric Terrain Model",
+  "source_paper": "Kadapala et al. (2026), Journal of the Indian Society of Remote Sensing, DOI: 10.1007/s12524-026-02613-9",
+  "reconstructed_from": [
+    "fig6_shamirpet_contours.webp",
+    "fig5_shamirpet_dsm.webp"
+  ],
+  "grid": {
+    "width": 260,
+    "height": 187,
+    "cell_size_m": [
+      17.02,
+      17.04
+    ]
+  },
+  "real_extent_m": {
+    "east_west": 4407.0,
+    "north_south": 3169.7
+  },
+  "threejs_transform": {
+    "axes": "Y-up (+X East, -Z North, +Y Elevation)",
+    "x_range": [
+      -5.0,
+      5.0
+    ],
+    "z_range": [
+      -3.5962,
+      3.5962
+    ],
+    "elevation_base_m": 480.0,
+    "y_per_meter": 0.055,
+    "water_plane_formula": "y = (elevation_m - 480.0) * 0.055",
+    "water_y_481m": 0.055,
+    "water_y_487m": 0.385
+  },
+  "heightmap_16bit": {
+    "file": "shamirpet_heightmap_16bit.png",
+    "min_elevation_m": 480.451,
+    "max_elevation_m": 505.425,
+    "decode_formula": "elev_m = 480.451 + (pixel_u16 / 65535.0) * 24.974"
+  },
+  "eac_curve_grid_integration": [
+    {
+      "elevation_m": 480.5,
+      "area_ha": 0.41,
+      "capacity_mcm": 0.0001
+    },
+    {
+      "elevation_m": 481.0,
+      "area_ha": 40.16,
+      "capacity_mcm": 0.0635
+    },
+    {
+      "elevation_m": 481.5,
+      "area_ha": 59.01,
+      "capacity_mcm": 0.3129
+    },
+    {
+      "elevation_m": 482.0,
+      "area_ha": 78.09,
+      "capacity_mcm": 0.657
+    },
+    {
+      "elevation_m": 482.5,
+      "area_ha": 96.44,
+      "capacity_mcm": 1.092
+    },
+    {
+      "elevation_m": 483.0,
+      "area_ha": 118.83,
+      "capacity_mcm": 1.6318
+    },
+    {
+      "elevation_m": 483.5,
+      "area_ha": 140.89,
+      "capacity_mcm": 2.281
+    },
+    {
+      "elevation_m": 484.0,
+      "area_ha": 170.76,
+      "capacity_mcm": 3.0569
+    },
+    {
+      "elevation_m": 484.5,
+      "area_ha": 224.26,
+      "capacity_mcm": 4.021
+    },
+    {
+      "elevation_m": 485.0,
+      "area_ha": 270.8,
+      "capacity_mcm": 5.2642
+    },
+    {
+      "elevation_m": 485.5,
+      "area_ha": 317.31,
+      "capacity_mcm": 6.7361
+    },
+    {
+      "elevation_m": 486.0,
+      "area_ha": 359.35,
+      "capacity_mcm": 8.4356
+    },
+    {
+      "elevation_m": 486.5,
+      "area_ha": 388.58,
+      "capacity_mcm": 10.3053
+    },
+    {
+      "elevation_m": 487.0,
+      "area_ha": 424.85,
+      "capacity_mcm": 12.3431
+    }
+  ]
+}

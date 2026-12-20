@@ -1,0 +1,8 @@
+# Keep copyrighted/restricted PDF and local agent tooling off GitHub Pages
+CapacityEstimationISRS.pdf
+.agents/
+skills-lock.json
+*.zip
+scratch*/
+.DS_Store
+Thumbs.db
